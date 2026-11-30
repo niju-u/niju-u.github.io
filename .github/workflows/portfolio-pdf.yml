@@ -1,0 +1,40 @@
+# Keeps assets/Jestin-Villegas-Portfolio.pdf in step with the site. Does nothing when
+# the committed PDF already matches index.html, its styles and its images.
+name: Portfolio PDF
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: portfolio-pdf
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/pdf/build.mjs
+      - name: Commit and publish the new PDF
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add assets/Jestin-Villegas-Portfolio.pdf
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild portfolio PDF"
+          git push
+          # Pushes made by a workflow don't start a Pages build on their own.
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"
