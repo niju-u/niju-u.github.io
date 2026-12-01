@@ -1,33 +1,26 @@
 # Jestin Villegas — Portfolio
 
-Personal portfolio and resume of Jestin Villegas, web developer in Cebu City, Philippines.
+My personal portfolio website: who I am, what I work with and what I've built.
 
-Plain HTML, CSS and JavaScript — no build step and no dependencies to run the site.
+**[View the live site](https://niju-u.github.io/)**
 
-- `index.html` — portfolio
-- `resume.html` — resume (printable A4)
-- `assets/Jestin-Villegas-Resume.pdf` — resume PDF
-- `assets/Jestin-Villegas-Portfolio.pdf` — portfolio PDF (generated from `index.html`, do not edit)
-- `tools/pdf` — layout and generator for the portfolio PDF
-- `assets/css`, `assets/js`, `assets/img` — styles, interactions and images
+## What's inside
 
-## Updating the portfolio PDF
+- **Home** — a short introduction, with links to my work and contact section and a button to download the portfolio as a PDF
+- **About** — my background, how I approach my work, and my experience and education
+- **Skills** — the languages, frameworks and tools I use, laid out as a periodic table that can be filtered by category
+- **Work** — case studies of selected projects, with screenshots, technologies and links
+- **Personal projects** — things I design and build on my own time
+- **Services** — the kinds of work I do
+- **Contact** — ways to reach me and find me online
 
-Edit `index.html` as usual. On every push to `main`, `.github/workflows/portfolio-pdf.yml` rebuilds
-the PDF if the site changed and publishes it. To build it locally (Node 22+ and Chrome or Edge):
+## Also available
 
-    node tools/pdf/build.mjs
+- **Portfolio PDF** — a document version of the site, designed for reading offline and sharing
+- **Resume** — an online resume page, with a PDF to download
 
-- Text, images, links, colors and fonts are read from `index.html` and `assets/css/styles.css`.
-- `tools/pdf/portfolio.css` controls the page design; content that doesn't fit moves to a new page.
-- Add `data-pdf="skip"` to anything on the site that should not appear in the PDF.
+## Built with
 
-## Updating the resume PDF
+Plain HTML, CSS and JavaScript, with no frameworks or templates. The portfolio PDF is generated from the website's own content, so the two stay consistent.
 
-The phone number is kept off the public pages and is only added when exporting the PDF:
-
-1. Open `resume.html#phone=<number with country code, digits only>` in Chrome or Edge.
-2. Print → Save as PDF, margins **None**, background graphics **on**.
-3. Save over `assets/Jestin-Villegas-Resume.pdf`.
-
-Hosted with GitHub Pages. Any push to `main` updates the live site within a minute or two.
+Hosted on GitHub Pages.
