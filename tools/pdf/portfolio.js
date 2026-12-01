@@ -227,6 +227,7 @@ function fitScreenshot(blocks) {
 
 async function relatedBlocks(el) {
   const cards = [];
+  const solo = $$('.mini', el).length === 1; // a lone project gets a full-width screenshot
   for (const card of $$('.site', el)) {
     const href = absolute(card);
     cards.push(make(`
@@ -239,8 +240,8 @@ async function relatedBlocks(el) {
   for (const mini of $$('.mini', el)) {
     const body = $('.mini__body', mini);
     cards.push(make(`
-      <article class="card card--tall">
-        <div class="shot">${anchor(absolute($('.mini__img', mini)), await image($('img', mini), 0.5))}</div>
+      <article class="card ${solo ? 'card--solo' : 'card--tall'}">
+        <div class="shot">${anchor(absolute($('.mini__img', mini)), await image($('img', mini), solo ? 1 : 0.5))}</div>
         <div><p class="tag">${html('.case__tag', body)}</p><h4>${html('.mini__title', body)}</h4>
           <p class="card__desc">${html('.mini__desc', body)}</p>${tags(body)}${links(body)}</div>
       </article>`));
@@ -255,6 +256,8 @@ async function work() {
   const intro = `<div class="intro intro--work"><h2 class="display">${html('#work-title')}</h2><p>${html('.work__intro p')}</p></div>`;
   const blocks = [];
   for (const [i, el] of $$('#work .case').entries()) blocks.push(...await caseBlocks(el, i ? '' : intro));
+  const personal = site.querySelector('#personal-projects');
+  if (personal) blocks.push(...await relatedBlocks(personal));
   addSection({ id: 'work', label: labelOf('#work'), blocks });
 }
 

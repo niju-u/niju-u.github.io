@@ -1167,6 +1167,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .case__links { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 28px; }
 .case--placeholder .case__body { opacity: 0.75; }
 
+/* personal projects follow the last case study */
+.personal { margin-top: 0; padding-top: clamp(48px, 7vw, 96px); }
+
 /* compact project cards (used under a case study's related projects) */
 .minis__list {
   display: grid;

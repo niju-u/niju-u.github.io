@@ -126,6 +126,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; lette
 .card h4 { margin-top: 2mm; font-size: 16pt; line-height: 1.2; }
 .card h4 span { display: block; margin-top: 1mm; color: var(--muted); font: 9pt/1.4 var(--font-sans), "Noto Sans JP", sans-serif; letter-spacing: 0; }
 .card--tall { align-items: start; padding: 9mm 0; }
+.card--solo { grid-template-columns: 1fr; gap: 8mm; padding: 9mm 0; }
+.card--solo h4 { font-size: 26pt; }
+.card--solo .card__desc { font-size: 10.5pt; }
 .card__desc { margin: 2.5mm 0 4mm; color: var(--text-2); font-size: 9pt; }
 
 /* ---------- Services & experience ---------- */
